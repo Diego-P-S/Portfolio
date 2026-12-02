@@ -13,13 +13,13 @@ const description =
     "Software Tester on safety-critical medical devices and Front-End Developer (React, Next.js, React Native) based in Perth, Australia."
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://diegosantos.com.au"),
+    metadataBase: new URL("https://www.diegosantos.com.au"),
     title,
     description,
     alternates: { canonical: "/" },
     openGraph: {
         type: "website",
-        url: "https://diegosantos.com.au",
+        url: "https://www.diegosantos.com.au",
         title,
         description,
         siteName: "Diego Santos",
