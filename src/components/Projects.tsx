@@ -6,10 +6,10 @@ const projects = [
     {
         title: "Rokaterres Loja Pet",
         description:
-            "Online store and vet clinic website for a pet shop in Viamão/RS, Brazil. Product catalogue by animal and pharmacy category, shopping cart and customer accounts, online booking for veterinary appointments, Google reviews and WhatsApp integration.",
+            "Online store and vet clinic website for a pet shop in Viamão/RS, Brazil. Product catalogue by animal and pharmacy category, shopping cart and customer accounts, online booking for veterinary appointments, Google reviews and WhatsApp integration. I also built a custom admin panel that gives the owner full control to manage products, prices and site content without touching code.",
         image: "/icons/projects/rokaterres.jpg",
         link: "https://www.rokaterres.com.br/",
-        tags: ["Next.js", "Supabase", "E-commerce", "Online booking"],
+        tags: ["Next.js", "Supabase", "E-commerce", "Admin dashboard", "Online booking"],
     },
     {
         title: "Raquel Steffen Fitness",
