@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 import {
     Modal,
+    ModalOverlay,
     ModalContent,
     ModalHeader,
     Flex,
@@ -8,68 +9,84 @@ import {
     ModalBody,
     FormControl,
     FormLabel,
+    FormErrorMessage,
     Input,
     Textarea,
     Button,
     Text,
 } from "@chakra-ui/react"
 import Typewriter from "../components/TypeWriter"
-import { useState } from "react"
+import { FormEvent, useState } from "react"
+import { profile } from "../data/profile"
 
 interface Props {
     isOpen: boolean
     onClose: () => void
 }
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 const TalkModal = ({ isOpen, onClose }: Props) => {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [message, setMessage] = useState("")
+    const [submitted, setSubmitted] = useState(false)
 
-    function sendEmail(e) {
+    const errors = {
+        name: name.trim() === "",
+        email: !EMAIL_RE.test(email.trim()),
+        message: message.trim() === "",
+    }
+
+    function sendEmail(e: FormEvent) {
         e.preventDefault()
-        if (name === "" || email === "" || message === "") {
-            alert("Fill in all the fields!")
-        } else {
-            const subject = encodeURIComponent(`${name} - ${email}`)
-            const body = encodeURIComponent(message.replace(/\n/g, "%0D%0A")) // Replace newline characters with %0D%0A for proper newline display in email body
-            window.location.assign(`mailto:diegosantosmtd@gmail.com?subject=${subject}&body=${body}`)
-            onClose()
-        }
+        setSubmitted(true)
+        if (errors.name || errors.email || errors.message) return
+
+        const subject = encodeURIComponent(`Portfolio contact — ${name}`)
+        const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
+        window.location.assign(`mailto:${profile.email}?subject=${subject}&body=${body}`)
+        onClose()
     }
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose}>
-            <ModalContent color="black" justifyContent="center" margin="auto" padding={"20px"}>
+        <Modal isOpen={isOpen} onClose={onClose} isCentered>
+            <ModalOverlay />
+            <ModalContent color="black" mx={4} padding={"20px"}>
                 <ModalHeader>
                     <Flex flexDir="column">
-                        <Flex align="center">
-                            <Text color="#ff6b31">LET'S TALK?</Text>
-                        </Flex>
-                        <Typewriter text="Send me a message and I will reply to you ASAP" speed={50} />
+                        <Text color="#ff6b31">LET'S TALK</Text>
+                        <Typewriter text="Send me a message and I will reply ASAP" speed={50} />
                     </Flex>
                 </ModalHeader>
                 <ModalCloseButton />
 
-                <ModalBody>
-                    <FormControl>
+                <ModalBody as="form" onSubmit={sendEmail} noValidate>
+                    <FormControl isInvalid={submitted && errors.name}>
                         <FormLabel>Name</FormLabel>
-                        <Input type="text" onChange={(e) => setName(e.target.value)} value={name} />
-
-                        <FormLabel marginTop="10px">E-mail</FormLabel>
-                        <Input type="text" onChange={(e) => setEmail(e.target.value)} value={email} />
-
-                        <FormLabel marginTop="10px">Message</FormLabel>
-                        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} />
+                        <Input autoComplete="name" onChange={(e) => setName(e.target.value)} value={name} />
+                        <FormErrorMessage>Please enter your name.</FormErrorMessage>
                     </FormControl>
-                    <Flex marginTop="20px">
-                        <Button borderColor="#ff6b31" mr={3} onClick={onClose}>
+                    <FormControl mt="10px" isInvalid={submitted && errors.email}>
+                        <FormLabel>E-mail</FormLabel>
+                        <Input
+                            type="email"
+                            autoComplete="email"
+                            onChange={(e) => setEmail(e.target.value)}
+                            value={email}
+                        />
+                        <FormErrorMessage>Please enter a valid e-mail.</FormErrorMessage>
+                    </FormControl>
+                    <FormControl mt="10px" isInvalid={submitted && errors.message}>
+                        <FormLabel>Message</FormLabel>
+                        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} />
+                        <FormErrorMessage>Please write a message.</FormErrorMessage>
+                    </FormControl>
+                    <Flex marginTop="20px" gap={3}>
+                        <Button variant="ghost" onClick={onClose}>
                             Close
                         </Button>
-                        <Button
-                            // href={`mailto:diegosantosmtd@gmail.com?subject=${name} - ${email}&body=${message}`}
-                            variant="ghost"
-                            color="#ff6b31"
-                            onClick={sendEmail}>
+                        <Button type="submit" bg="#ff6b31" color="#fff" _hover={{ bg: "#e85a22" }}>
                             Send
                         </Button>
                     </Flex>

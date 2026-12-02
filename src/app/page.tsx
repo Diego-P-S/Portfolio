@@ -1,222 +1,164 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client"
-import { useCallback, useEffect, useState } from "react"
-import { Flex, Image, Text, useDisclosure, Link } from "@chakra-ui/react"
+import { useCallback } from "react"
+import { Box, Flex, Image, Link, Tag, Text, useDisclosure, Wrap, WrapItem } from "@chakra-ui/react"
+import { motion, useReducedMotion } from "framer-motion"
 import Particles from "react-particles"
 import { loadSlim } from "tsparticles-slim"
+import type { Engine } from "tsparticles-engine"
 
 import Footer from "./Footer"
 import Technology from "./Technology"
-import React from "react"
 import Header from "./Header"
-import { motion } from "framer-motion"
 import About from "./About"
 import TalkModal from "./talkModal"
 import Container from "../components/Container"
 import Carousel from "../components/Carousel"
-import { Engine } from "tsparticles-engine"
-import SpinnerLoader from "../components/Spinnerloader"
 import Testimonials from "../components/Testimonials"
 import Projects from "../components/Projects"
 import experiencesData from "../data/experiences.json"
 
 export default function Home() {
     const { isOpen, onOpen, onClose } = useDisclosure()
-
-    const [isLoading, setIsLoading] = useState(false)
-
-    useEffect(() => {
-        const delay = setTimeout(() => {
-            setIsLoading(true)
-        }, 3000)
-
-        return () => clearTimeout(delay)
-    }, [])
+    const reduceMotion = useReducedMotion()
 
     const particlesInit = useCallback(async (engine: Engine) => {
         await loadSlim(engine)
     }, [])
 
-    const particlesLoaded = useCallback(async (container: any) => {
-        console.log(container)
-    }, [])
     return (
         <Flex flexDir="column">
-            {!isLoading ? (
-                <Flex justifyContent="center" alignItems="center" minHeight="100vh">
-                    <SpinnerLoader />
-                </Flex>
-            ) : (
-                <>
-                    <Header onOpen={onOpen} />
-                    <Flex flexDir="column" marginX={"20px"}>
-                        <Flex
-                            marginTop={{ base: 180, lg: 0 }}
-                            minH="100vh"
-                            marginX="auto"
-                            maxW="1500px"
-                            id="About"
-                            alignItems="center"
-                            justifyItems={"center"}
-                            flexDir={{ base: "column", lg: "row" }}>
-                            <motion.div
-                                initial={{ opacity: 0.1 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ duration: 5 }}>
-                                <Image
-                                    src="icons/Profile/MeWithBorder.jpeg"
-                                    borderRadius="full"
-                                    height={{ base: 300, lg: "full" }}
-                                    width={{ base: 300, lg: "full" }}
-                                    alt="AboutMe"
-                                />
-                            </motion.div>
-
-                            <About />
-                        </Flex>
-                        <Container
-                            height={"auto"}
-                            backgroundColor="rgba(49,49,51,0.7)"
-                            opacity={0.8}
-                            borderRadius="30px"
-                            maxW="1500px"
-                            id="Experiences"
-                            padding="20px">
-                            <Flex flexDir="column">
-                            <Text
-                                backgroundClip="text"
-                                color="#ff6b31"
-                                as={"a"}
-                                fontSize={{ base: 24, md: 32, lg: 40 }}
-                                fontWeight="bold"
-                                marginBottom="20px">
-                                Experience
-                            </Text>
-                            <Flex flexDir="column" gap={10}>
-                                {experiencesData.experiences.map((experience) => (
-                                    <Flex key={experience.id} justifyItems={"center"} gap={2} flexDir={{ base: "column", xl: "row" }}>
-                                        <Flex h="100%" flexDir={"column"} wrap={"wrap"} marginRight={10}>
-                                            <Flex flexDir={"column"} mb={2}>
-                                                <Link href={experience.website} isExternal>
-                                                    <Image
-                                                        src={experience.logo}
-                                                        w="90px"
-                                                        h="auto"
-                                                        objectFit="contain"
-                                                        alt={experience.company}
-                                                    />
-                                                </Link>
-                                                <Text
-                                                    fontSize={{ base: 14, md: 16, lg: 20 }}
-                                                    fontWeight="bold"
-                                                    color="#ff6b31"
-                                                    mt={2}>
-                                                    {experience.role}
-                                                </Text>
-                                                <Text
-                                                    fontSize={{ base: 11, md: 13, lg: 15 }}
-                                                    color="rgba(255,255,255,0.5)"
-                                                    mb={3}>
-                                                    {experience.company} • {experience.period}
-                                                </Text>
-                                            </Flex>
-                                            <Flex>
-                                                <Text textAlign="initial" fontSize={{ base: 12, md: 14, lg: 20 }}>
-                                                    {experience.description}
-                                                </Text>
-                                            </Flex>
-                                        </Flex>
-                                        <Container w="100%" h="100%">
-                                            <Carousel images={experience.carouselImages} />
-                                        </Container>
-                                    </Flex>
-                                ))}
-                            </Flex>
-                            </Flex>
-                        </Container>
-                        <Projects />
-                    </Flex>
-                    <Technology />
-                    <Testimonials />
-                    <Footer />
-                    <TalkModal isOpen={isOpen} onClose={onClose} />
-                    <Flex opacity={0.2} zIndex={-1}>
-                        <Particles
-                            id="tsparticles"
-                            init={particlesInit}
-                            loaded={particlesLoaded}
-                            options={{
-                                background: {
-                                    color: {
-                                        value: "transparent",
-                                    },
-                                },
-                                fpsLimit: 120,
-                                interactivity: {
-                                    events: {
-                                        onClick: {
-                                            enable: true,
-                                            mode: "push",
-                                        },
-                                        onHover: {
-                                            enable: true,
-                                            mode: "repulse",
-                                        },
-                                        resize: true,
-                                    },
-                                    modes: {
-                                        push: {
-                                            quantity: 4,
-                                        },
-                                        repulse: {
-                                            distance: 200,
-                                            duration: 0.4,
-                                        },
-                                    },
-                                },
-                                particles: {
-                                    color: {
-                                        value: "#ffffff",
-                                    },
-                                    links: {
-                                        color: "#ffffff",
-                                        distance: 150,
-                                        enable: true,
-                                        opacity: 0.5,
-                                        width: 1,
-                                    },
-                                    move: {
-                                        direction: "none",
-                                        enable: true,
-                                        outModes: {
-                                            default: "bounce",
-                                        },
-                                        random: false,
-                                        speed: 6,
-                                        straight: false,
-                                    },
-                                    number: {
-                                        density: {
-                                            enable: true,
-                                            area: 800,
-                                        },
-                                        value: 80,
-                                    },
-                                    opacity: {
-                                        value: 0.5,
-                                    },
-                                    shape: {
-                                        type: "circle",
-                                    },
-                                    size: {
-                                        value: { min: 1, max: 5 },
-                                    },
-                                },
-                                detectRetina: true,
-                            }}
+            <Header onOpen={onOpen} />
+            <Flex as="main" flexDir="column" marginX={"20px"}>
+                <Flex
+                    marginTop={{ base: 180, lg: 0 }}
+                    minH={{ base: "auto", lg: "100vh" }}
+                    marginX="auto"
+                    maxW="1500px"
+                    id="About"
+                    alignItems="center"
+                    flexDir={{ base: "column", lg: "row" }}>
+                    <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8 }}>
+                        <Image
+                            src="icons/Profile/MeWithBorder.jpeg"
+                            borderRadius="full"
+                            height={{ base: 240, lg: 420 }}
+                            width={{ base: 240, lg: 420 }}
+                            minW={{ base: 240, lg: 420 }}
+                            objectFit="cover"
+                            alt="Portrait of Diego Santos"
                         />
+                    </motion.div>
+
+                    <About onOpen={onOpen} />
+                </Flex>
+
+                <Container
+                    height={"auto"}
+                    backgroundColor="rgba(49,49,51,0.7)"
+                    borderRadius="30px"
+                    maxW="1500px"
+                    id="Experiences"
+                    padding={{ base: "20px", lg: "32px" }}>
+                    <Flex flexDir="column">
+                        <Text
+                            as="h2"
+                            color="#ff6b31"
+                            fontSize={{ base: 24, md: 32, lg: 40 }}
+                            fontWeight="bold"
+                            marginBottom="20px">
+                            Experience
+                        </Text>
+                        <Flex flexDir="column" gap={12}>
+                            {experiencesData.experiences.map((experience) => (
+                                <Flex
+                                    key={experience.id}
+                                    as="article"
+                                    gap={{ base: 4, xl: 10 }}
+                                    flexDir={{ base: "column", xl: "row" }}>
+                                    <Flex flexDir="column" flex={1}>
+                                        <Link href={experience.website} isExternal>
+                                            <Image
+                                                src={experience.logo}
+                                                w="90px"
+                                                h="auto"
+                                                objectFit="contain"
+                                                alt={`${experience.company} logo`}
+                                            />
+                                        </Link>
+                                        <Text
+                                            as="h3"
+                                            fontSize={{ base: 16, md: 18, lg: 22 }}
+                                            fontWeight="bold"
+                                            color="#ff6b31"
+                                            mt={3}>
+                                            {experience.role}
+                                        </Text>
+                                        <Text fontSize={{ base: 12, md: 14, lg: 15 }} color="rgba(255,255,255,0.6)" mb={3}>
+                                            {experience.company} • {experience.period}
+                                        </Text>
+                                        <Text fontSize={{ base: 14, md: 16, lg: 18 }} mb={4}>
+                                            {experience.description}
+                                        </Text>
+                                        <Wrap spacing={2}>
+                                            {experience.technologies.map((tech) => (
+                                                <WrapItem key={tech}>
+                                                    <Tag
+                                                        size="sm"
+                                                        borderRadius="full"
+                                                        bg="rgba(255,107,49,0.15)"
+                                                        color="#ff6b31">
+                                                        {tech}
+                                                    </Tag>
+                                                </WrapItem>
+                                            ))}
+                                        </Wrap>
+                                    </Flex>
+                                    <Box flex={1} minW={0}>
+                                        <Carousel images={experience.carouselImages} label={experience.company} />
+                                    </Box>
+                                </Flex>
+                            ))}
+                        </Flex>
                     </Flex>
-                </>
+                </Container>
+                <Projects />
+            </Flex>
+            <Technology />
+            <Testimonials />
+            <Footer />
+            <TalkModal isOpen={isOpen} onClose={onClose} />
+            {!reduceMotion && (
+                <Box opacity={0.2} zIndex={-1} aria-hidden>
+                    <Particles
+                        id="tsparticles"
+                        init={particlesInit}
+                        options={{
+                            background: { color: { value: "transparent" } },
+                            fpsLimit: 60,
+                            interactivity: {
+                                events: {
+                                    onHover: { enable: true, mode: "repulse" },
+                                    resize: true,
+                                },
+                                modes: { repulse: { distance: 150, duration: 0.4 } },
+                            },
+                            particles: {
+                                color: { value: "#ffffff" },
+                                links: { color: "#ffffff", distance: 150, enable: true, opacity: 0.5, width: 1 },
+                                move: { enable: true, outModes: { default: "bounce" }, speed: 1.5 },
+                                number: { density: { enable: true, area: 900 }, value: 50 },
+                                opacity: { value: 0.5 },
+                                shape: { type: "circle" },
+                                size: { value: { min: 1, max: 4 } },
+                            },
+                            detectRetina: true,
+                        }}
+                    />
+                </Box>
             )}
         </Flex>
     )

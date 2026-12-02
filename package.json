@@ -23,6 +23,7 @@
         "react-particles": "^2.11.0",
         "react-slick": "^0.30.2",
         "react-typed": "^2.0.12",
+        "slick-carousel": "^1.8.1",
         "tsparticles-slim": "^2.11.0",
         "typewriter-effect": "^2.21.0"
     },

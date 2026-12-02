@@ -40,6 +40,8 @@ const SocialButton = ({ children, label, href }: { children: ReactNode; label: s
             as={"a"}
             marginLeft={5}
             href={href}
+            target="_blank"
+            rel="noopener noreferrer"
             display={"inline-flex"}
             alignItems={"center"}
             justifyContent={"center"}
@@ -91,7 +93,7 @@ const Message = ({ name, linkedin, photo, message, title }: MessageProps) => {
                     </Flex>
 
                     <Flex alignItems={"center"}>
-                        <Text as={"a"} href={linkedin} fontSize={{ base: 14, lg: 16 }} color="#c3cad5">
+                        <Text as={"a"} href={linkedin} target="_blank" rel="noopener noreferrer" fontSize={{ base: 14, lg: 16 }} color="#c3cad5">
                             {title}
                         </Text>
                         <SocialButton label={"LinkedIn"} href={linkedin}>
@@ -109,17 +111,6 @@ export default function Messages() {
 
     return (
         <Box height={"auto"} width={"full"} overflow={"hidden"} maxW={{ base: "1500px", md: "1200px" }}>
-            <link
-                rel="stylesheet"
-                type="text/css"
-                href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.css"
-            />
-            <link
-                rel="stylesheet"
-                type="text/css"
-                href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick-theme.min.css"
-            />
-
             <Flex mt="35px" mb="-15px" align={"center"} w="full" justify={"flex-end"} gap={4}>
                 <IconButton
                     aria-label="left-arrow"

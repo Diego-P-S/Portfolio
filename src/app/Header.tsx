@@ -1,14 +1,37 @@
-import { Button, Flex, IconButton, Text } from "@chakra-ui/react"
+import { Button, Flex, IconButton, Link } from "@chakra-ui/react"
 import Image from "next/image"
 import { FaLinkedinIn, FaGithub } from "react-icons/fa"
+import { profile } from "../data/profile"
 
 interface Props {
-    onOpen: any
+    onOpen: () => void
+}
+
+const navItems = [
+    { label: "Experience", href: "#Experiences" },
+    { label: "Projects", href: "#Projects" },
+    { label: "Technologies", href: "#Technologies" },
+    { label: "Testimonials", href: "#Testimonials" },
+]
+
+const linkStyle = {
+    fontSize: { base: "13px", lg: "18px" },
+    fontWeight: 500,
+    _hover: { color: "#ff6b31", textDecoration: "none" },
 }
 
 const Header = ({ onOpen }: Props) => {
     return (
-        <Flex padding="20px" top="0" right="0" left="0" position="absolute" width="full">
+        <Flex
+            as="header"
+            position={{ base: "absolute", lg: "sticky" }}
+            top="0"
+            left="0"
+            right="0"
+            zIndex={10}
+            w="full"
+            bg={{ base: "transparent", lg: "rgba(30,30,32,0.85)" }}
+            backdropFilter={{ lg: "blur(8px)" }}>
             <Flex
                 flexDir={{ base: "column", lg: "row" }}
                 align="center"
@@ -16,77 +39,57 @@ const Header = ({ onOpen }: Props) => {
                 maxW="1500px"
                 padding="20px"
                 w="full"
+                gap={{ base: 3, lg: 0 }}
                 justifyContent={"space-between"}>
-                <Flex marginBottom={{ base: "10px", md: "0px" }}>
-                    <Flex gap={4} mt="5px" alignItems={"center"}>
-                        <IconButton
-                            onClick={() =>
-                                window.open("https://www.linkedin.com/in/diego-pereira-dos-santos-b7790218a/", "_blank")
-                            }
-                            borderRadius={"full"}
-                            fontSize={"25px"}
-                            icon={<FaLinkedinIn />}
-                            aria-label={"linkedin"}
+                <Flex gap={4} alignItems={"center"}>
+                    <IconButton
+                        as="a"
+                        href={profile.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        borderRadius={"full"}
+                        fontSize={"22px"}
+                        icon={<FaLinkedinIn />}
+                        aria-label={"LinkedIn"}
+                    />
+                    <a href="#About" aria-label="Back to top">
+                        <Image
+                            src={"/icons/DiegoLogo.svg"}
+                            width={100}
+                            height={53}
+                            alt={"Diego logo"}
+                            style={{ width: "100px", height: "auto" }}
+                            priority
                         />
-                        <Image src={"/icons/DiegoLogo.svg"} width={100} height={53} alt={"DiegoLogo"} style={{ width: '100px', height: 'auto' }} />
-                        <IconButton
-                            onClick={() => window.open("https://github.com/Diego-P-S", "_blank")}
-                            borderRadius={"full"}
-                            fontSize={"25px"}
-                            icon={<FaGithub />}
-                            aria-label={"github"}
-                        />
-                    </Flex>
+                    </a>
+                    <IconButton
+                        as="a"
+                        href={profile.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        borderRadius={"full"}
+                        fontSize={"22px"}
+                        icon={<FaGithub />}
+                        aria-label={"GitHub"}
+                    />
                 </Flex>
-                <Flex wrap="wrap" alignItems={"center"} flexDir={{ base: "column", md: "row" }}>
-                    <Flex alignItems={"center"}>
-                        <Button
-                            as={"a"}
-                            height="30px"
-                            marginRight={{ base: "10px", lg: "20px" }}
-                            variant="unstyled"
-                            onClick={() => {
-                                window.open(
-                                    "https://drive.google.com/file/d/1FlByfDIpioJo1BtzS-0R4JG2ub-NJgUR/view?usp=sharing"
-                                )
-                            }}
-                            _hover={{
-                                color: "#ff6b31",
-                                textDecoration: "underline",
-                            }}>
-                            <Text fontSize={{ base: "12px", lg: "20px" }} color="#ff6b31" _hover={{ color: "#FFF" }}>
-                                Resume
-                            </Text>
-                        </Button>
-                        <Button
-                            _hover={{ color: "#ff6b31" }}
-                            as={"a"}
-                            height="30px"
-                            href="#Experiences"
-                            fontSize={{ base: "12px", lg: "20px" }}
-                            variant="unstyled">
-                            Experiences
-                        </Button>
-
-                        <Button
-                            _hover={{ color: "#ff6b31" }}
-                            height="30px"
-                            as={"a"}
-                            href="#Technologies"
-                            fontSize={{ base: "12px", lg: "20px" }}
-                            variant="unstyled"
-                            marginX={{ base: "10px", lg: "20px" }}>
-                            Technologies
-                        </Button>
-                    </Flex>
+                <Flex as="nav" aria-label="Main" wrap="wrap" justify="center" alignItems={"center"} gap={{ base: 3, lg: 6 }}>
+                    {navItems.map((item) => (
+                        <Link key={item.href} href={item.href} {...linkStyle}>
+                            {item.label}
+                        </Link>
+                    ))}
+                    <Link href={profile.resumeUrl} isExternal {...linkStyle} color="#ff6b31" _hover={{ color: "#fff" }}>
+                        Resume
+                    </Link>
                     <Button
-                        _hover={{ color: "#ff6b31" }}
-                        as={"a"}
-                        height="30px"
-                        fontSize={{ base: "12px", lg: "20px" }}
-                        variant="unstyled"
+                        size="sm"
+                        bg="#ff6b31"
+                        color="#fff"
+                        borderRadius="full"
+                        _hover={{ bg: "#e85a22" }}
                         onClick={onOpen}>
-                        Lets talk?
+                        Let&apos;s talk
                     </Button>
                 </Flex>
             </Flex>

@@ -5,9 +5,9 @@
       "company": "Vitaltrace",
       "logo": "icons/Vitaltrace.svg",
       "website": "https://www.vitaltrace.com.au",
-      "role": "Software Tester - Medical Devices",
+      "role": "Software Tester — Medical Devices",
       "period": "2023 - Present",
-      "description": "As the Software Tester at Vitaltrace, I am responsible for ensuring the quality and reliability of critical medical devices that monitor fetal and neonatal health. Working on life-saving products like DelivAssure (world's first continuous fetal lactate monitor with FDA Breakthrough Device status) and Neolink (neonatal sepsis monitoring system), where zero-defect tolerance is essential. These innovative devices aim to reduce unnecessary cesarean sections and detect life-threatening conditions during childbirth and early neonatal care, making testing a matter of life and death.",
+      "description": "I test safety-critical medical devices that monitor fetal and neonatal health: DelivAssure, the first continuous fetal lactate monitor (FDA Breakthrough Device designation), and Neolink, a neonatal monitoring system. My work spans firmware-to-hospital integration: BLE device communication, HL7 messaging to hospital systems, automated regression suites in Robot Framework for the C++/Qt desktop application and full requirements traceability for regulatory compliance.",
       "responsibilities": [
         "Conducting comprehensive testing efforts for DelivAssure and Neolink medical devices, ensuring patient safety and regulatory compliance",
         "Developing and executing rigorous test automation scripts for critical healthcare systems where failures can have life-threatening consequences",
@@ -23,6 +23,7 @@
       ],
       "technologies": [
         "Medical Device Testing",
+        "Robot Framework",
         "Test Automation",
         "Zephyr Scale",
         "GitHub Actions",
@@ -52,7 +53,7 @@
       "website": "https://www.wevolt.com.au",
       "role": "Front-End Developer",
       "period": "2022 - 2023",
-      "description": "I collaborate with cross-functional teams to design and develop intuitive, responsive interfaces for web and mobile applications. My responsibilities include implementing new features, conducting thorough code reviews, integrating external APIs, and actively participating in agile development sprints to ensure projects are delivered on time. Additionally, I utilize Storybook to meticulously craft and manage a comprehensive library of UI components, fostering consistency and efficiency throughout the development lifecycle.",
+      "description": "I built responsive web and mobile interfaces for an EV-charging platform in React, Next.js and React Native. I shipped new features, integrated external APIs, took part in code reviews and agile sprints, and maintained the team's Storybook component library to keep the UI consistent.",
       "responsibilities": [
         "Implementing new features for web and mobile applications using React and React Native",
         "Conducting thorough code reviews to ensure code quality and best practices",
